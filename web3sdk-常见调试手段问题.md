@@ -1,0 +1,16 @@
+# 检查步骤
+(1) 检查sdk的连接配置“NodeA@127.0.0.1:**30333**”是否配置成，连接节点的channelPort--channelport的配置在节点的config.json配置文件中。
+(2) 节点配置config.json中listenip配置是否正确，最好直接监听0.0.0.0。
+(3)**ps -ef**检查**节点进程**是否启动，**netstat -anp**检查进程是否监听了channelport端口。
+(4) 检查channelPort是否能telnet通，需要能telnet通。如果不通检查网络策略。
+(5) 查看sdk的日志，相关日志的配置在**log4j2.xml**。
+(6) sdk的ca.crt必须要能校验节点的节点证书(node.crt/server.crt)，也就是颁发节点证书的ca证书，或证书链（如果是多级的话）。如果ca.crt错误，sdk的日志会出现：unable to find valid certification path to requested target
+(7)[FISCO-BCOS中client.keystore 的生成方法](https://github.com/FISCO-BCOS/web3sdk/issues/20)
+
+# 日志中常见错误信息（日志信息配置在web3sdk的配置文件log4j2.xml中）
+(1) unable to find valid certification path to requested target ：ca.crt证书错误，验证不了节点证书
+(2) java.lang.IllegalArgumentException: keyCertChain contains null entry ：clinet.keystore中没有alias为client的sdk证书
+(3) java.security.UnrecoverableKeyException: Password verification failed ：clinet.keystore密码错误
+(4) {"error":{"code":0,"data":null,"message":"NoCallPermission."},"id":1,"jsonrpc":"2.0"} ：调用合约权限错误
+(5) {"error":{"code":0,"data":null,"message":"NoDeployPermission ."},"id":1,"jsonrpc":"2.0"} ：没有合约部署权限
+
