@@ -27,7 +27,20 @@ applicationContext.xml
 		<property name="connectSeconds" value="10" />
 		<property name="connectSleepPerMillis" value="10" />
 ```
-
+9. 在使用web3sdk进行合约部署，和发送交易时，需要设置future超时时间，例如。
+```
+Ok okDemo = Ok.deploy(web3, credentials, gasPrice, gasLimit, initialWeiValue).get(60000, TimeUnit.MILLISECONDS);
+if (okDemo != null) {
+	while (true) {
+		System.out.println("####contract address is: " + okDemo.getContractAddress());
+		TransactionReceipt receipt = okDemo.trans(new Uint256(4)).get(60000, TimeUnit.MILLISECONDS);
+		System.out.println("###callback trans success");
+		Uint256 toBalance = okDemo.get().get(60000, TimeUnit.MILLISECONDS);
+		System.out.println("============to balance:" + toBalance.getValue());
+		Thread.sleep(1000);
+	}
+}
+```
 
 # 日志中常见错误信息（在web3sdk的log4j2.xml中配置）
 1. unable to find valid certification path to requested target ：ca.crt证书错误，验证不了节点证书
