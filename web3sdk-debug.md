@@ -49,3 +49,6 @@ if (okDemo != null) {
 4. {"error":{"code":0,"data":null,"message":"NoCallPermission."},"id":1,"jsonrpc":"2.0"} ：调用合约权限错误
 5. {"error":{"code":0,"data":null,"message":"NoDeployPermission ."},"id":1,"jsonrpc":"2.0"} ：没有合约部署权限
 6. java.io.IOException: activeConnections isEmpty ：没有可用连接，请用上面的检查步骤检查
+7. java.io.FileNotFoundExcetion: class path resource [ca.crt] cannot be resolved to absolute file path because it does not reside in the file system....... 请把application.xml中配置修改成
+<property name="caCertPath" value="classpath*:ca.crt" />
+<property name="clientKeystorePath" value="classpath*:client.keystore" />
